@@ -1,0 +1,16 @@
+// components/ChatWindow.js
+export default function ChatWindow({ messages, user }) {
+  return (
+    <div className="flex-1 flex flex-col p-2 overflow-y-auto h-[400px] bg-gray-50 space-y-2">
+      {messages.map((m, i) => (
+        <div
+          key={i}
+          className={`p-2 rounded-lg max-w-xs ${m.user === user ? 'bg-blue-200 self-end' : 'bg-gray-200 self-start'}`}
+        >
+          <span className="font-bold">{m.user}</span>: {m.text}
+          <div className="text-xs text-gray-500">{m.area}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
